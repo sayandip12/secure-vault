@@ -1,0 +1,66 @@
+name: secure_vault
+description: A production-ready secure vault app with biometric auth, AES-256 encryption, and hidden entry via Google Cloud Storage (Firebase Storage).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.2
+
+  # Google Sign-In
+  google_sign_in: ^6.2.1
+
+  # Biometric Auth
+  local_auth: ^2.3.0
+
+  # Media
+  image_picker: ^1.1.2
+  video_player: ^2.9.1
+  photo_view: ^0.15.0
+
+  # Encryption
+  encrypt: ^5.0.3
+  pointycastle: ^3.9.1
+
+  # File & Storage
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  file_picker: ^8.1.2
+
+  # Permissions
+  permission_handler: ^11.3.1
+
+  # Preferences & State
+  shared_preferences: ^2.3.2
+  provider: ^6.1.2
+
+  # UI
+  flutter_staggered_grid_view: ^0.7.0
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  lottie: ^3.1.2
+  flutter_secure_storage: ^9.2.2
+  intl: ^0.19.0
+  uuid: ^4.5.1
+  mime: ^1.0.6
+  crypto: ^3.0.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/

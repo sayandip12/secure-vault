@@ -1,0 +1,39 @@
+// storage.rules
+// Deploy with: firebase deploy --only storage
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // User files - only authenticated user can access their own files
+    match /users/{userId}/files/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size < 500 * 1024 * 1024  // Max 500MB per file
+        && isValidEncryptedFile(request.resource);
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Thumbnails - only authenticated user can access their own thumbnails
+    match /users/{userId}/thumbnails/{fileName} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size < 5 * 1024 * 1024  // Max 5MB per thumbnail
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Block all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+// Validate encrypted file uploads
+function isValidEncryptedFile(resource) {
+  // All uploaded vault files must be application/octet-stream (encrypted binary)
+  return resource.contentType == 'application/octet-stream';
+}

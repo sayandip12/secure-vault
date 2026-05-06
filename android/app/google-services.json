@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1017081380617",
+    "project_id": "vault-a6d59",
+    "storage_bucket": "vault-a6d59.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1017081380617:android:90a1c9414f11cda866ddd8",
+        "android_client_info": {
+          "package_name": "com.securevault.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1017081380617-slc3mp28as8efak7trjueqic825m3hf6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.securevault.app",
+            "certificate_hash": "b786a121d2ad49ead019e796bf331b6492d49969"
+          }
+        },
+        {
+          "client_id": "1017081380617-00dm9dqm2n0d7j377du43ggp3mp4ofr4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-EnyaDcwvpaLnoJHysAXqO32DcdV0krQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1017081380617-00dm9dqm2n0d7j377du43ggp3mp4ofr4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
